@@ -47,7 +47,7 @@ jobs:
           node-version: 22
       - uses: oven-sh/setup-bun@v2
       - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code@2.1.325
+        run: npm install -g @anthropic-ai/claude-code@2.1.337
       - name: Validate ${{ matrix.mod }}
         run: claude plugin validate "${{ matrix.mod }}"
       - name: Test ${{ matrix.mod }}

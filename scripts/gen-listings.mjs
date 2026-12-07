@@ -13,13 +13,7 @@ export function discover(root) {
     .filter((e) => e.isDirectory() && !e.name.startsWith('.'))
     .map((e) => e.name)
     .filter((d) => existsSync(join(root, d, '.claude-plugin', 'plugin.json')));
-  // mods.order pins the legacy order; mods not listed follow, sorted by folder name.
-  const orderFile = join(root, 'mods.order');
-  const pinned = existsSync(orderFile)
-    ? readFileSync(orderFile, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean)
-    : [];
-  const rank = (d) => (pinned.includes(d) ? pinned.indexOf(d) : pinned.length);
-  dirs.sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : a > b ? 1 : 0));
+  dirs.sort();
   return dirs.map((dir) => {
     const p = JSON.parse(readFileSync(join(root, dir, '.claude-plugin', 'plugin.json'), 'utf8'));
     if (!p.name || !p.description) throw new Error(`${dir}: plugin.json needs name and description`);

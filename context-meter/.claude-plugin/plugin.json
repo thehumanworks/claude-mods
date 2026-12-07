@@ -1,0 +1,5 @@
+{
+  "name": "context-meter",
+  "version": "0.1.0",
+  "description": "Shows Claude its own context window usage with each prompt and as it climbs during tool use, keeps a rolling background checkpoint, and gives Claude a self_clear tool to clear or compact its own context when it judges best"
+}
